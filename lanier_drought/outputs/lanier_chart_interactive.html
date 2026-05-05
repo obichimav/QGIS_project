@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lake Lanier — Drought Memory</title>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d1b2a; font-family: Arial, sans-serif; color: #e0e0e0; height: 100vh; display: flex; flex-direction: column; }
+  #header { padding: 10px 16px 6px; border-bottom: 1px solid #4a6fa5; }
+  #header h2 { font-size: 14px; color: #fff; font-weight: bold; }
+  #header p  { font-size: 11px; color: #90caf9; margin-top: 2px; }
+  #chart { flex: 1; min-height: 0; }
+  #footer { padding: 5px 16px; font-size: 10px; color: #556677; border-top: 1px solid #4a6fa5; }
+</style>
+</head>
+<body>
+<div id="header">
+  <h2>Lake Lanier — October Surface Water Extent vs. Rainfall &nbsp; 2018–2024</h2>
+  <p>NDWI &gt; 0.1 · Sentinel-2 L2A · Hover bars/lines for details · Click legend to toggle series</p>
+</div>
+<div id="chart"></div>
+<div id="footer">
+  Data: Copernicus Sentinel-2 L2A (free &amp; open) · CHIRPS v2.0 (UCSB, public domain) · ★ = dry year
+</div>
+
+<script>
+const years  = [2018, 2019, 2020, 2022, 2023, 2024];
+const water  = [102.102, 98.310, 99.074, 80.872, 97.337, 82.573];
+const oct_r  = [100.2, 145.0, 181.0, 46.6, 41.9, 13.7];
+const ant_r  = [318.0, 293.4, 503.9, 255.2, 259.0, 278.0];
+
+const barColors = ['#2166ac','#4393c3','#74add1','#d73027','#4dac26','#f46d43'];
+const dryYears  = [2022, 2024];
+
+// Custom hover text for bars
+const barHover = years.map((y, i) => {
+  const tag = dryYears.includes(y) ? ' ★ DRY YEAR' : '';
+  return `<b>${y}${tag}</b><br>` +
+         `Surface area: <b>${water[i].toFixed(1)} km²</b><br>` +
+         `Oct rainfall: ${oct_r[i].toFixed(1)} mm<br>` +
+         `Aug–Oct total: ${ant_r[i].toFixed(1)} mm`;
+});
+
+const traces = [
+  {
+    type: 'bar', name: 'Water area (km²)',
+    x: years, y: water,
+    marker: { color: barColors, line: { color: '#ffffff', width: 0.5 } },
+    hovertemplate: '%{customdata}<extra></extra>',
+    customdata: barHover,
+    yaxis: 'y1',
+  },
+  {
+    type: 'scatter', mode: 'lines+markers', name: 'Oct rainfall (mm)',
+    x: years, y: oct_r,
+    line: { color: '#ff6b6b', width: 2.5 },
+    marker: { size: 8, color: '#ff6b6b', symbol: 'circle' },
+    hovertemplate: '<b>%{x}</b><br>October rainfall: <b>%{y:.1f} mm</b><extra></extra>',
+    yaxis: 'y2',
+  },
+  {
+    type: 'scatter', mode: 'lines+markers', name: 'Aug–Oct rainfall (mm)',
+    x: years, y: ant_r,
+    line: { color: '#ffa726', width: 2, dash: 'dot' },
+    marker: { size: 7, color: '#ffa726', symbol: 'square' },
+    hovertemplate: '<b>%{x}</b><br>Aug–Oct antecedent: <b>%{y:.1f} mm</b><extra></extra>',
+    yaxis: 'y2',
+  },
+];
+
+// Annotations: label the two driest bars
+const annotations = [
+  { x: 2022, y: 80.872, yref: 'y1', text: '80.9 km² ★', showarrow: true,
+    arrowhead: 2, arrowcolor: '#ff4444', font: { color: '#ff4444', size: 11 },
+    ax: 0, ay: -36 },
+  { x: 2024, y: 82.573, yref: 'y1', text: '82.6 km² ★', showarrow: true,
+    arrowhead: 2, arrowcolor: '#ff4444', font: { color: '#ff4444', size: 11 },
+    ax: 0, ay: -36 },
+];
+
+// Vertical reference line between 2020 and 2022 (2021 skipped)
+const shapes = [{
+  type: 'line', xref: 'x', yref: 'paper',
+  x0: 2021, y0: 0, x1: 2021, y1: 1,
+  line: { color: '#4a6fa5', width: 1.5, dash: 'dot' },
+}];
+
+const layout = {
+  paper_bgcolor: '#0d1b2a',
+  plot_bgcolor:  '#111827',
+  font: { color: '#e0e0e0', family: 'Arial' },
+  margin: { t: 40, r: 70, b: 60, l: 70 },
+  xaxis: {
+    title: 'Year',
+    tickvals: years,
+    ticktext: years.map(y => dryYears.includes(y) ? y + ' ★' : String(y)),
+    gridcolor: '#1e3a5f',
+    linecolor: '#4a6fa5',
+    tickfont: { size: 12 },
+  },
+  yaxis: {
+    title: 'Surface water area (km²)',
+    titlefont: { color: '#90caf9' },
+    tickfont:  { color: '#90caf9' },
+    range: [70, 112],
+    gridcolor: '#1e3a5f',
+    linecolor: '#4a6fa5',
+  },
+  yaxis2: {
+    title: 'Rainfall (mm)',
+    titlefont: { color: '#ff6b6b' },
+    tickfont:  { color: '#ff6b6b' },
+    overlaying: 'y', side: 'right',
+    range: [0, 600],
+    gridcolor: 'rgba(0,0,0,0)',
+    showgrid: false,
+  },
+  legend: {
+    bgcolor: '#1a2a3a', bordercolor: '#4a6fa5', borderwidth: 1,
+    font: { size: 11 }, x: 0.01, y: 0.99, xanchor: 'left', yanchor: 'top',
+  },
+  annotations: annotations,
+  shapes: shapes,
+  bargap: 0.35,
+  hovermode: 'x unified',
+  hoverlabel: { bgcolor: '#1e2a3a', bordercolor: '#4a6fa5', font: { color: '#e0e0e0' } },
+  title: {
+    text: 'Surface Water Area &amp; Antecedent Rainfall — Lake Lanier, Georgia',
+    font: { size: 13, color: '#ffffff' },
+    x: 0.5,
+  },
+};
+
+const config = {
+  responsive: true,
+  displayModeBar: true,
+  modeBarButtonsToRemove: ['select2d', 'lasso2d', 'autoScale2d'],
+  toImageButtonOptions: { format: 'png', filename: 'lanier_drought_chart', scale: 2 },
+  displaylogo: false,
+};
+
+Plotly.newPlot('chart', traces, layout, config);
+
+// Make chart fill available space
+window.addEventListener('resize', () => Plotly.relayout('chart', {}));
+</script>
+</body>
+</html>
