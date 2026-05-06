@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lake Lanier Drought Memory — Feather Task Brief</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 10.5pt;
+    color: #1a1a2e;
+    background: #fff;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 48px;
+    line-height: 1.65;
+  }
+
+  /* ── Cover ── */
+  .cover {
+    border-left: 5px solid #1d3557;
+    padding: 18px 22px;
+    margin-bottom: 30px;
+    background: #f0f4f8;
+  }
+  .cover .label {
+    font-size: 7.5pt;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #4a6fa5;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .cover h1 {
+    font-size: 18pt;
+    font-weight: 700;
+    color: #1d3557;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .cover .subtitle {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  /* ── Section headings ── */
+  h2 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #1d3557;
+    border-bottom: 1.5px solid #1d3557;
+    padding-bottom: 4px;
+    margin: 30px 0 12px;
+  }
+
+  p { margin-bottom: 9px; }
+
+  /* ── Meta grid ── */
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin: 18px 0 8px;
+  }
+  .meta-box {
+    background: #f7f9fc;
+    border: 1px solid #d0daea;
+    border-radius: 4px;
+    padding: 9px 13px;
+  }
+  .meta-box .key {
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: #4a6fa5;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .meta-box .val {
+    font-size: 9.5pt;
+    font-weight: 500;
+    color: #1a1a2e;
+  }
+
+  /* ── Deliverables grid ── */
+  .deliverables {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin: 10px 0 14px;
+  }
+  .del-item {
+    background: #eef3fb;
+    border-left: 3px solid #4a6fa5;
+    padding: 7px 12px;
+    border-radius: 0 4px 4px 0;
+    font-size: 9.5pt;
+  }
+  .del-item strong { color: #1d3557; }
+
+  /* ── Data sources table ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    margin: 10px 0 14px;
+  }
+  .data-table th {
+    background: #1d3557;
+    color: #fff;
+    padding: 6px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 8.5pt;
+    letter-spacing: 0.04em;
+  }
+  .data-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #e0e8f0;
+    vertical-align: top;
+  }
+  .data-table tr:nth-child(even) td { background: #f7f9fc; }
+
+  /* ── Rubric table ── */
+  .rubric-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+    margin: 12px 0 6px;
+  }
+  .rubric-table thead th {
+    background: #1d3557;
+    color: #fff;
+    padding: 8px 9px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 7.5pt;
+    letter-spacing: 0.05em;
+    vertical-align: bottom;
+  }
+  .rubric-table thead th.center { text-align: center; }
+  .rubric-table tbody td {
+    padding: 8px 9px;
+    border-bottom: 1px solid #dde5ef;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .rubric-table tbody tr:nth-child(even) td { background: #f7f9fc; }
+  .rubric-table tbody tr:hover td { background: #eef3fb; }
+
+  .rtags { margin-top: 5px; }
+  .rtag {
+    display: inline-block;
+    font-size: 6pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 8px;
+    background: #e4ecf7;
+    color: #2e5488;
+    margin-right: 3px;
+    margin-top: 2px;
+    text-transform: lowercase;
+    letter-spacing: 0.03em;
+  }
+
+  h3 {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #1d3557;
+    margin: 18px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-size: 8.5pt;
+  }
+
+  .rnum {
+    font-weight: 700;
+    color: #4a6fa5;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 8.5pt;
+  }
+  .rscore {
+    text-align: center;
+    font-weight: 700;
+    font-size: 10pt;
+    color: #1d3557;
+    white-space: nowrap;
+  }
+  .rtype {
+    white-space: nowrap;
+  }
+  .type-badge {
+    display: inline-block;
+    font-size: 6.5pt;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+  .type-visual  { background: #ddeeff; color: #1d4e8a; }
+  .type-app     { background: #ddf5dd; color: #1a5c2a; }
+  .type-prog    { background: #fff0d5; color: #7a4e00; }
+
+  .rcrit { font-weight: 600; font-size: 8.5pt; color: #0f2540; }
+  .rproc { color: #333; }
+  .rexpl { color: #555; font-style: italic; }
+
+  .score-bands {
+    margin-top: 14px;
+    font-size: 9pt;
+    color: #333;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .band {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .band-dot {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .bd-distinction { background: #1a6b2e; }
+  .bd-merit       { background: #4a6fa5; }
+  .bd-pass        { background: #c47b00; }
+  .bd-refer       { background: #b02020; }
+
+  .out-of-scope {
+    background: #fffbec;
+    border: 1px solid #e8d98a;
+    border-radius: 4px;
+    padding: 9px 14px;
+    font-size: 9pt;
+    margin: 10px 0 16px;
+    color: #5a4a00;
+  }
+
+  /* ── Print ── */
+  @media print {
+    body { padding: 18px 22px; font-size: 9pt; }
+    .cover h1 { font-size: 15pt; }
+    h2 { margin-top: 20px; }
+    .rubric-table { font-size: 7pt; }
+    .rubric-table tbody td, .rubric-table thead th { padding: 5px 7px; }
+    .meta-grid { grid-template-columns: repeat(4,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<div class="cover">
+  <div class="label">Feather Task Brief · QGIS Remote Sensing Analysis</div>
+  <h1>Lake Lanier Drought Memory 2018–2024</h1>
+  <div class="subtitle">Surface water extent tracking using Sentinel-2 NDWI and CHIRPS rainfall · Georgia, USA</div>
+</div>
+
+<div class="meta-grid">
+  <div class="meta-box">
+    <div class="key">Application</div>
+    <div class="val">QGIS 3</div>
+  </div>
+  <div class="meta-box">
+    <div class="key">Task Type</div>
+    <div class="val">From scratch</div>
+  </div>
+  <div class="meta-box">
+    <div class="key">Estimated Duration</div>
+    <div class="val">4 – 6 hours</div>
+  </div>
+  <div class="meta-box">
+    <div class="key">Study Area</div>
+    <div class="val">Lake Lanier, Georgia</div>
+  </div>
+  <div class="meta-box">
+    <div class="key">Projection</div>
+    <div class="val">UTM Zone 17N · EPSG:32617</div>
+  </div>
+  <div class="meta-box">
+    <div class="key">Years</div>
+    <div class="val">2018, 2019, 2020, 2022, 2023, 2024</div>
+  </div>
+  <div class="meta-box">
+    <div class="key">Index</div>
+    <div class="val">NDWI (McFeeters 1996)</div>
+  </div>
+  <div class="meta-box">
+    <div class="key">Rainfall Source</div>
+    <div class="val">CHIRPS v2.0 · Aug – Oct</div>
+  </div>
+</div>
+
+
+<!-- 1. Task Prompt -->
+<h2>1. Task Prompt</h2>
+
+<p>Produce a multi-year drought memory analysis for Lake Lanier, Georgia, comparing the lake's open-water surface area during each October from 2018 to 2024. Using Sentinel-2 multispectral imagery and CHIRPS monthly rainfall data, derive six annual water extent polygon layers (one per study year, each projected in UTM Zone 17N) and pair them with sampled catchment rainfall to identify which years experienced significant drawdown and whether antecedent rainfall explains the pattern. Compile the findings into a results table recording, for every year, the derived water area in km² alongside the October rainfall total and the three-month August to October accumulation; this table feeds both the chart and the layout summary panel.</p>
+
+<p>Present the full picture in a single QGIS print layout that a water resources planner can read and interpret in under five minutes. The layout must show six equal-scale map panels in a grid, one per study year, alongside a dual-axis chart pairing water area against both October monthly rainfall and the August to October cumulative total, a year summary table, a colour legend, and a full attribution footer. Drought years must be visually distinguishable from normal years through colour and annotation across every element of the layout: map panels, chart bars, year labels, and the summary table. The planner should be able to name the two worst drought years at a glance without reading any numbers.</p>
+
+<p>The final deliverables expected from this task are a saved QGIS project containing all derived water extent layers and the completed print layout; a results table covering all six study years with water area and rainfall figures; the print layout exported as a PDF or high-resolution image; and the chart and map panel images retained as standalone files alongside the export. Everything must be packaged so that a reviewer can open the project, verify the layers and layout, and reproduce the export without consulting the original analyst. This task does not require bathymetric modelling, reservoir storage volume estimation, real-time monitoring, downstream flood risk assessment, or economic impact analysis.</p>
+
+
+<!-- 2. Starting State -->
+<h2>2. Starting State Description</h2>
+
+<p>All input data required for this analysis is provided as a compressed archive alongside this task brief. The analyst should load these inputs and derive all analytical outputs from scratch; no prior work, intermediate rasters, or QGIS project file are included. The archive contains the satellite imagery, rainfall data, and a reference layout image. The reference layout shows the expected print layout composition and should be used as a visual guide for panel arrangement, colour scheme, and marginalia placement; the analyst is not required to reproduce it exactly.</p>
+
+<p>The analysis covers six study years: 2018, 2019, 2020, 2022, 2023, and 2024. The year 2021 is omitted as no suitable October scene is available. Rainfall data covers the August to October window for each study year, providing both the monthly October figure and the three-month antecedent accumulation.</p>
+
+
+<!-- 3b. Starting State Files -->
+<h3>Starting State Files</h3>
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Data</th>
+      <th>Coverage</th>
+      <th>Delivery</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Sentinel-2 L2A: B03 (Green) and B08 (NIR)</td>
+      <td>One October scene per year, 2018 to 2024 (excl. 2021); 6 scenes</td>
+      <td>Provided in starting_data.zip</td>
+    </tr>
+    <tr>
+      <td>CHIRPS v2.0 Monthly Rainfall</td>
+      <td>August, September, October × 6 years; 18 files</td>
+      <td>Provided in starting_data.zip</td>
+    </tr>
+    <tr>
+      <td>Reference layout image</td>
+      <td>Target composition for the A3 print layout</td>
+      <td>Provided in starting_data.zip</td>
+    </tr>
+  </tbody>
+</table>
+
+
+<!-- 3. Task Context -->
+<h2>3. Task Context</h2>
+
+<p>Drought monitoring of freshwater reservoirs is a recurring operational need for water utilities and regional planners across the southeastern United States. Lake Lanier is the primary drinking water source for metropolitan Atlanta and is managed under a federally contested allocation agreement among Georgia, Alabama, and Florida. The reservoir experienced widely documented low-water crises in 2007 to 2008 and again during the study period, making it a high-profile case for demonstrating remote sensing based trend detection to a non-technical decision-making audience.</p>
+
+<p>The Normalised Difference Water Index developed by McFeeters in 1996 is the established threshold approach for delineating open water in multispectral imagery: values above 0.1 reliably separate water from most non-water surfaces in temperate reservoirs at Sentinel-2's ten-metre resolution. October is chosen as the annual reference month because it falls after the summer drawdown period and typically has lower cloud frequency in northern Georgia than the preceding wet season months, making it the most likely month to yield a usable scene in any given year.</p>
+
+<p>CHIRPS provides spatially continuous monthly rainfall estimates at 0.05-degree resolution from 1981 to near-present by blending satellite-derived precipitation with station records. The three-month August to October accumulation is included alongside the October monthly figure because reservoir storage integrates antecedent inflow over weeks to months, and a single dry October following a wet summer may not produce the drawdown that a persistently dry summer and autumn together would.</p>
+
+<p>This analysis is representative of the kind of rapid evidence product that a water resources team would commission before a quarterly briefing to reservoir managers or state regulators. It is not a substitute for in-situ gauge records, and results should carry an explicit uncertainty note acknowledging that NDWI-derived surface area is a proxy for storage volume, not a direct measurement of it.</p>
+
+
+<!-- 4. Evaluation Rubric -->
+<h2>4. Evaluation Rubric</h2>
+
+<p style="margin-bottom:12px; font-size:9pt; color:#444;">18 criteria · each criterion awarded 0 to the listed maximum · maximum possible score <strong>154</strong></p>
+
+<table class="rubric-table">
+  <thead>
+    <tr>
+      <th style="width:26px;" class="center">#</th>
+      <th style="width:160px;">Criterion</th>
+      <th style="width:38px;" class="center">Score</th>
+      <th style="width:80px;">Type</th>
+      <th style="width:310px;">Assessment Process</th>
+      <th>Explanation</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <!-- Water Extent Analysis -->
+    <tr>
+      <td class="rnum">1</td>
+      <td class="rcrit">Water extent polygons carry valid geometries and are projected in UTM Zone 17N.<div class="rtags"><span class="rtag">geometry</span><span class="rtag">projection</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer verifies that all submitted water polygon layers are registered in UTM Zone 17N (EPSG:32617) and that the geometries are valid. The polygons should form a coherent connected water body whose location is consistent with Lake Lanier's known position in northern Georgia.</td>
+      <td class="rexpl">All area calculations and cross-year comparisons are only valid if the layers share a common projected CRS with metre units. Invalid geometries silently corrupt area statistics and prevent the layers from rendering correctly in the print layout.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">2</td>
+      <td class="rcrit">Both Sentinel-2 and CHIRPS input rasters are reprojected to UTM Zone 17N before analysis.<div class="rtags"><span class="rtag">reprojection</span><span class="rtag">projection</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that both the Sentinel-2 band rasters and the CHIRPS monthly rainfall rasters submitted with the analysis are in UTM Zone 17N. The reprojected rasters should spatially align with the water polygon layers and cover the Lake Lanier region without coordinate offset.</td>
+      <td class="rexpl">Reprojecting all inputs to a common projected CRS is the prerequisite for correct metric area calculation and spatially coherent rainfall sampling. If either the imagery or the rainfall rasters remain in a geographic coordinate system, the derived water areas and catchment rainfall values are unreliable, and those errors cascade silently into every downstream output.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">3</td>
+      <td class="rcrit">NDWI-derived water area values are within a plausible range and consistent with the task-setter's reference run.<div class="rtags"><span class="rtag">analytical-correctness</span><span class="rtag">water-extent</span><span class="rtag">ndwi</span></div></td>
+      <td class="rscore">12</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks the submitted water area results against reference values computed by the task setter using the same input data and methodology. The reference values are 102.1 km² for 2018, 98.3 km² for 2019, 99.1 km² for 2020, 80.9 km² for 2022, 97.3 km² for 2023, and 82.6 km² for 2024. Each submitted value should fall within five percent of the corresponding reference. These values are not independently published benchmarks; they are a reproducibility baseline derived from the provided data. Values outside the tolerance indicate a threshold, reprojection, or area-calculation error.</td>
+      <td class="rexpl">The reference values establish a reproducibility baseline for the provided dataset. Close agreement confirms that the NDWI index, threshold, and area calculation were applied consistently. Significant divergence points to a methodological difference that the reviewer should investigate rather than treat as automatic failure.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">4</td>
+      <td class="rcrit">The two drought years produce the two smallest water extent values in the dataset.<div class="rtags"><span class="rtag">analytical-correctness</span><span class="rtag">drought</span><span class="rtag">spatial-analysis</span></div></td>
+      <td class="rscore">10</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks whether the two lowest water area values in the submitted results correspond to 2022 and 2024. The spatial extent of the water polygons for those two years should be visibly smaller than the other four years when the submitted layers are compared side by side at the same geographic scale.</td>
+      <td class="rexpl">The drought signal must be spatially and numerically present in the derived data before it can appear correctly in any downstream visualisation. A result that places 2022 or 2024 outside the two lowest positions indicates a fundamental error in the water extraction or area calculation.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">5</td>
+      <td class="rcrit">The NDWI threshold falls within the accepted open-water range and is applied consistently across all six study years.<div class="rtags"><span class="rtag">analytical-correctness</span><span class="rtag">ndwi</span><span class="rtag">threshold</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that the NDWI threshold used to classify water pixels falls within the accepted range of 0.0 to 0.3 for open water detection in temperate reservoirs, and that the same value is applied uniformly to all six study years without year-by-year adjustment.</td>
+      <td class="rexpl">The threshold is the single most consequential parameter in the NDWI workflow. A value outside the accepted range introduces systematic error across all derived water areas; inconsistent thresholds across years create artificial inter-annual variability that mimics a drought signal without any hydrological basis.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">6</td>
+      <td class="rcrit">NDWI rasters are present as intermediate outputs for all six study years.<div class="rtags"><span class="rtag">analytical-correctness</span><span class="rtag">ndwi</span><span class="rtag">intermediate-outputs</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that NDWI rasters are included in the submission for all six study years. The rasters should be in UTM Zone 17N, cover the Lake Lanier region, and contain continuous float values spanning both negative and positive ranges consistent with the presence of non-water and water surfaces respectively.</td>
+      <td class="rexpl">The NDWI raster is the primary intermediate product between raw imagery and the water polygon. Retaining it allows the reviewer to verify the threshold choice, confirm the index was computed from the correct band combination, and diagnose boundary quality issues without re-running the full computation.</td>
+    </tr>
+
+    <!-- Rainfall Analysis -->
+    <tr>
+      <td class="rnum">7</td>
+      <td class="rcrit">October and August–October rainfall values are positive and spatially representative of the Lake Lanier catchment.<div class="rtags"><span class="rtag">analytical-correctness</span><span class="rtag">chirps</span><span class="rtag">catchment</span></div></td>
+      <td class="rscore">10</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that all submitted October and August–October rainfall values are positive, that the three-month accumulation exceeds the October monthly figure in every year, and that the values for 2022 and 2024 are among the lowest in the dataset, consistent with documented dry conditions in those years.</td>
+      <td class="rexpl">Plausible, internally consistent rainfall values confirm that catchment sampling was correctly constrained to the Lake Lanier region. Values that are negative, near zero, or that do not reflect the documented dry conditions of 2022 and 2024 indicate a sampling error that undermines the rainfall side of the drought argument.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">8</td>
+      <td class="rcrit">The summary results table is complete, correctly structured, and machine-readable.<div class="rtags"><span class="rtag">deliverable</span><span class="rtag">tabular</span><span class="rtag">data-completeness</span></div></td>
+      <td class="rscore">5</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that the submitted results table covers all six study years and that the water area and rainfall columns are fully populated with numeric values. No year, column, or data cell should be absent or null.</td>
+      <td class="rexpl">The results table is the tabular deliverable that feeds both the visualisation and the year summary. A missing row or column cannot be corrected downstream without re-running the entire analysis.</td>
+    </tr>
+
+    <!-- Cartographic Outputs -->
+    <tr>
+      <td class="rnum">9</td>
+      <td class="rcrit">Per-year map images show Lake Lanier correctly centred at a consistent geographic extent across all six panels.<div class="rtags"><span class="rtag">visual-check</span><span class="rtag">cartography</span><span class="rtag">spatial-coverage</span></div></td>
+      <td class="rscore">10</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that all six submitted map images show a water body recognisable as Lake Lanier, centred in the frame at a consistent geographic extent and scale across all panels. The 2022 and 2024 images should visibly show a smaller open-water area than the 2018, 2019, and 2020 images.</td>
+      <td class="rexpl">The map panels are the primary visual evidence for the drought argument. If the lake is mispositioned, clipped, or shown at inconsistent scales, a reader cannot make the cross-year comparison the output is designed to support.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">10</td>
+      <td class="rcrit">The chart correctly pairs water extent with October and August–October rainfall on separate axes.<div class="rtags"><span class="rtag">visual-check</span><span class="rtag">chart</span><span class="rtag">analytical-correctness</span></div></td>
+      <td class="rscore">10</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that the submitted chart shows water area and rainfall on separate axes and covers all six years. The representation for 2022 and 2024 should clearly reflect lower values for both water area and rainfall relative to the other years.</td>
+      <td class="rexpl">A chart that pairs water area with rainfall on separate axes allows a reader to test whether reduced extent correlates with reduced rainfall. Merging the variables onto a single axis, omitting a rainfall series, or misassigning which variable goes on which axis prevents that inference entirely.</td>
+    </tr>
+
+    <!-- Print Layout and Deliverables -->
+    <tr>
+      <td class="rnum">11</td>
+      <td class="rcrit">The report or layout carries a title, year summary table, colour legend, and data attribution.<div class="rtags"><span class="rtag">visual-check</span><span class="rtag">deliverable</span><span class="rtag">completeness</span></div></td>
+      <td class="rscore">10</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that the submitted output carries a title identifying Lake Lanier and the study period, a year summary table with water area and rainfall figures, a colour legend identifying each year, and attribution crediting the data sources.</td>
+      <td class="rexpl">These elements anchor the analytical results in their data sources and study context. An output without a title, legend, or attribution cannot stand alone as a deliverable for a planner who was not present during the analysis.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">12</td>
+      <td class="rcrit">All six map panels display fully rendered lake content without placeholder frames or rendering errors.<div class="rtags"><span class="rtag">in-application-check</span><span class="rtag">rendering</span><span class="rtag">deliverable</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that all six map panels in the submitted output display fully rendered lake content. No panel should show a placeholder, an empty frame, or a rendering-in-progress indicator. The output should export without missing content on the reviewer's machine.</td>
+      <td class="rexpl">Placeholder rendering indicates that a map item depends on a live network source or an incorrectly set geographic extent. Either condition makes the output unreliable across machines and unsuitable as a client deliverable.</td>
+    </tr>
+
+    <!-- Project and Deliverables -->
+    <tr>
+      <td class="rnum">13</td>
+      <td class="rcrit">The saved QGIS project opens with all derived layers and the print layout accessible.<div class="rtags"><span class="rtag">in-application-check</span><span class="rtag">deliverable</span><span class="rtag">reproducibility</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that the submitted QGIS project loads without missing layer warnings and that the derived water polygon layers are present, styled, and correctly positioned. The print layout should be accessible from the project and display the full composition without missing items on the reviewer's machine.</td>
+      <td class="rexpl">The QGIS project is the primary deliverable preserving both the analytical layers and the cartographic work in a single portable file. A project with broken layer paths or a missing layout cannot be audited or presented without remediation by the original analyst.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">14</td>
+      <td class="rcrit">All analytical outputs share a consistent projected coordinate reference system.<div class="rtags"><span class="rtag">in-application-check</span><span class="rtag">projection</span><span class="rtag">analytical-correctness</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that all submitted analytical layers share UTM Zone 17N (EPSG:32617) as their coordinate reference system and that area or distance measurements on those layers return values in metres consistent with Lake Lanier's known geographic dimensions.</td>
+      <td class="rexpl">A consistent projected CRS across all layers ensures that area calculations are valid and that layers overlay correctly without on-the-fly reprojection artefacts. Mixing geographic coordinates with projected layers produces silently wrong area values and misaligned overlays.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">15</td>
+      <td class="rcrit">The submitted output package contains all expected derived layers and files, each identifiable by content and year.<div class="rtags"><span class="rtag">deliverable</span><span class="rtag">output-structure</span><span class="rtag">programmatic-check</span></div></td>
+      <td class="rscore">10</td>
+      <td class="rtype"><span class="type-badge type-prog">Programmatic check</span></td>
+      <td class="rproc">The reviewer checks that the submission contains: six water extent polygon layers (one per study year); six NDWI rasters (one per study year); a results table covering all six years; a chart image; six per-year map panel images; and a saved QGIS project file. Each item should be identifiable by its name or location without opening it; file and layer names should clearly convey content and associated year without being cryptic or generic.</td>
+      <td class="rexpl">A complete and navigable output package is the baseline for any submission intended to be audited or handed to a client. Missing outputs cannot be reconstructed without re-running the analysis; ambiguous names impose unnecessary burden on the reviewer and are inconsistent with professional deliverable standards.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">16</td>
+      <td class="rcrit">The exported output is fully legible at its intended print or display scale.<div class="rtags"><span class="rtag">visual-check</span><span class="rtag">print-quality</span><span class="rtag">deliverable</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that all text in the submitted export — title, year labels, table figures, legend entries, and attribution — is readable without magnification at the intended output size. Legend swatches, table cells, and scale elements should not require digital zoom to interpret.</td>
+      <td class="rexpl">An output that cannot be read at its intended scale fails its core purpose. The product is designed to communicate drought evidence to a water resources planner, and that requires all content to be legible without additional tools or assistance.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">17</td>
+      <td class="rcrit">The delineated water body boundary is clean and spatially coherent in each map panel.<div class="rtags"><span class="rtag">visual-check</span><span class="rtag">water-extent</span><span class="rtag">cartography</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that the water extent boundary in each submitted map panel traces a smooth, coherent lake outline without excessive fragmentation, isolated speckling outside the main water body, or large erroneous gaps within it. The boundary should visually correspond to the recognisable outline of Lake Lanier.</td>
+      <td class="rexpl">A noisy or fragmented boundary indicates an overly permissive threshold, inadequate masking, or a reprojection artefact. It inflates or deflates the reported water area and undermines confidence in the drought signal derived from the polygons.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">18</td>
+      <td class="rcrit">Year labels are legibly positioned and consistently placed across all six map panels.<div class="rtags"><span class="rtag">visual-check</span><span class="rtag">cartography</span><span class="rtag">map-panel</span></div></td>
+      <td class="rscore">5</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that each of the six map panels carries a visible year label at a consistent position relative to the panel frame. Labels should be large enough to read at the export resolution without magnification and should not obscure the lake body.</td>
+      <td class="rexpl">Consistent label placement allows a reader to scan the panels without searching for the year identifier on each one. Labels that are missing, inconsistently placed, or too small to read impair the usability of the output as a side-by-side comparison.</td>
+    </tr>
+
+  </tbody>
+</table>
+
+<div class="score-bands">
+  <strong>Score bands:</strong>
+  <span class="band"><span class="band-dot bd-distinction"></span>139 – 154 &nbsp;Distinction</span>
+  <span class="band"><span class="band-dot bd-merit"></span>116 – 138 &nbsp;Merit</span>
+  <span class="band"><span class="band-dot bd-pass"></span>93 – 115 &nbsp;Pass</span>
+  <span class="band"><span class="band-dot bd-refer"></span>Below 93 &nbsp;Refer</span>
+</div>
+
+
+<!-- Footer -->
+<div style="margin-top:40px; padding-top:12px; border-top:1px solid #ccc; font-size:8pt; color:#888; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+  <span>Lake Lanier Drought Memory · Feather Task Brief</span>
+  <span>Sentinel-2 L2A: ESA / Copernicus &nbsp;·&nbsp; CHIRPS v2.0: UCSB Climate Hazards Group &nbsp;·&nbsp; QGIS 3 + rasterio</span>
+</div>
+
+</body>
+</html>
