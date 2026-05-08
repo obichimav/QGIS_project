@@ -1,0 +1,296 @@
+Decade,sport_cat,NOC,weighted_medals
+1960,Distance Running,AUS,2
+1960,Distance Running,ETH,11
+1960,Distance Running,GBR,2
+1960,Distance Running,GER,6
+1960,Distance Running,JPN,3
+1960,Distance Running,KEN,6
+1960,Distance Running,MAR,2
+1960,Distance Running,NZL,5
+1960,Distance Running,POL,1
+1960,Distance Running,TUN,6
+1960,Distance Running,URS,3
+1960,Distance Running,USA,7
+1960,Gymnastics,BUL,1
+1960,Gymnastics,FIN,6
+1960,Gymnastics,GDR,6
+1960,Gymnastics,GER,3
+1960,Gymnastics,HUN,3
+1960,Gymnastics,ITA,10
+1960,Gymnastics,JPN,69
+1960,Gymnastics,ROU,1
+1960,Gymnastics,TCH,32
+1960,Gymnastics,URS,122
+1960,Gymnastics,YUG,7
+1960,Swimming,AUS,62
+1960,Swimming,BRA,1
+1960,Swimming,CAN,7
+1960,Swimming,FRA,3
+1960,Swimming,FRG,2
+1960,Swimming,GBR,10
+1960,Swimming,GDR,13
+1960,Swimming,GER,15
+1960,Swimming,JPN,9
+1960,Swimming,MEX,4
+1960,Swimming,NED,12
+1960,Swimming,SWE,2
+1960,Swimming,URS,19
+1960,Swimming,USA,208
+1960,Swimming,YUG,5
+1970,Distance Running,BEL,5
+1970,Distance Running,ETH,2
+1970,Distance Running,FIN,12
+1970,Distance Running,FRG,1
+1970,Distance Running,GBR,2
+1970,Distance Running,GDR,3
+1970,Distance Running,NZL,2
+1970,Distance Running,POR,2
+1970,Distance Running,TUN,2
+1970,Distance Running,USA,5
+1970,Gymnastics,FRA,1
+1970,Gymnastics,FRG,1
+1970,Gymnastics,GDR,24
+1970,Gymnastics,HUN,5
+1970,Gymnastics,JPN,51
+1970,Gymnastics,ROU,16
+1970,Gymnastics,URS,73
+1970,Gymnastics,USA,1
+1970,Swimming,AUS,25
+1970,Swimming,CAN,16
+1970,Swimming,FRG,7
+1970,Swimming,GBR,8
+1970,Swimming,GDR,65
+1970,Swimming,HUN,4
+1970,Swimming,ITA,4
+1970,Swimming,JPN,7
+1970,Swimming,NED,2
+1970,Swimming,SWE,6
+1970,Swimming,URS,21
+1970,Swimming,USA,165
+1980,Distance Running,AUS,2
+1980,Distance Running,DJI,1
+1980,Distance Running,ETH,7
+1980,Distance Running,FIN,3
+1980,Distance Running,FRG,2
+1980,Distance Running,GBR,5
+1980,Distance Running,GDR,5
+1980,Distance Running,IRL,2
+1980,Distance Running,ITA,8
+1980,Distance Running,KEN,7
+1980,Distance Running,MAR,6
+1980,Distance Running,NED,2
+1980,Distance Running,NOR,2
+1980,Distance Running,POR,8
+1980,Distance Running,SUI,2
+1980,Distance Running,TAN,2
+1980,Distance Running,URS,5
+1980,Distance Running,USA,3
+1980,Gymnastics,BUL,8
+1980,Gymnastics,CHN,29
+1980,Gymnastics,FRA,1
+1980,Gymnastics,GDR,31
+1980,Gymnastics,HUN,7
+1980,Gymnastics,JPN,18
+1980,Gymnastics,KOR,1
+1980,Gymnastics,ROU,48
+1980,Gymnastics,TCH,1
+1980,Gymnastics,URS,91
+1980,Gymnastics,USA,32
+1980,Swimming,AUS,36
+1980,Swimming,BEL,1
+1980,Swimming,BRA,3
+1980,Swimming,BUL,6
+1980,Swimming,CAN,24
+1980,Swimming,CHN,7
+1980,Swimming,CRC,2
+1980,Swimming,DEN,3
+1980,Swimming,ESP,2
+1980,Swimming,FRA,5
+1980,Swimming,FRG,24
+1980,Swimming,GBR,22
+1980,Swimming,GDR,122
+1980,Swimming,HUN,24
+1980,Swimming,ITA,1
+1980,Swimming,JPN,3
+1980,Swimming,NED,14
+1980,Swimming,NZL,2
+1980,Swimming,POL,2
+1980,Swimming,ROU,4
+1980,Swimming,SUI,1
+1980,Swimming,SUR,3
+1980,Swimming,SWE,15
+1980,Swimming,URS,62
+1980,Swimming,USA,126
+1980,Swimming,VEN,1
+1990,Distance Running,BDI,3
+1990,Distance Running,CHN,5
+1990,Distance Running,ETH,12
+1990,Distance Running,EUN,3
+1990,Distance Running,GER,4
+1990,Distance Running,ITA,1
+1990,Distance Running,JPN,5
+1990,Distance Running,KEN,11
+1990,Distance Running,KOR,5
+1990,Distance Running,MAR,5
+1990,Distance Running,NZL,1
+1990,Distance Running,POR,3
+1990,Distance Running,RSA,5
+1990,Distance Running,RUS,2
+1990,Distance Running,USA,1
+1990,Gymnastics,BLR,4
+1990,Gymnastics,BUL,2
+1990,Gymnastics,CHN,28
+1990,Gymnastics,EUN,41
+1990,Gymnastics,GER,7
+1990,Gymnastics,GRE,3
+1990,Gymnastics,HUN,7
+1990,Gymnastics,ITA,3
+1990,Gymnastics,JPN,4
+1990,Gymnastics,KOR,3
+1990,Gymnastics,PRK,3
+1990,Gymnastics,ROU,25
+1990,Gymnastics,RUS,16
+1990,Gymnastics,SUI,3
+1990,Gymnastics,UKR,12
+1990,Gymnastics,USA,21
+1990,Swimming,AUS,34
+1990,Swimming,BEL,3
+1990,Swimming,BRA,6
+1990,Swimming,CAN,8
+1990,Swimming,CHN,33
+1990,Swimming,CRC,3
+1990,Swimming,CUB,3
+1990,Swimming,ESP,3
+1990,Swimming,EUN,25
+1990,Swimming,FIN,3
+1990,Swimming,FRA,3
+1990,Swimming,GBR,4
+1990,Swimming,GER,33
+1990,Swimming,HUN,35
+1990,Swimming,IRL,10
+1990,Swimming,ITA,3
+1990,Swimming,JPN,3
+1990,Swimming,NED,2
+1990,Swimming,NZL,8
+1990,Swimming,POL,2
+1990,Swimming,RSA,7
+1990,Swimming,RUS,18
+1990,Swimming,SUR,1
+1990,Swimming,SWE,7
+1990,Swimming,USA,121
+2000,Distance Running,ALG,2
+2000,Distance Running,BRA,1
+2000,Distance Running,CHN,4
+2000,Distance Running,ERI,1
+2000,Distance Running,ETH,47
+2000,Distance Running,IRL,2
+2000,Distance Running,ITA,3
+2000,Distance Running,JPN,6
+2000,Distance Running,KEN,20
+2000,Distance Running,MAR,6
+2000,Distance Running,POR,1
+2000,Distance Running,ROU,8
+2000,Distance Running,TUR,2
+2000,Distance Running,USA,5
+2000,Gymnastics,BUL,5
+2000,Gymnastics,CAN,3
+2000,Gymnastics,CHN,53
+2000,Gymnastics,CRO,2
+2000,Gymnastics,ESP,9
+2000,Gymnastics,FRA,10
+2000,Gymnastics,GBR,1
+2000,Gymnastics,GER,3
+2000,Gymnastics,GRE,5
+2000,Gymnastics,HUN,3
+2000,Gymnastics,ITA,4
+2000,Gymnastics,JPN,11
+2000,Gymnastics,KOR,8
+2000,Gymnastics,LAT,5
+2000,Gymnastics,POL,4
+2000,Gymnastics,PRK,3
+2000,Gymnastics,ROU,39
+2000,Gymnastics,RUS,36
+2000,Gymnastics,UKR,7
+2000,Gymnastics,USA,40
+2000,Gymnastics,UZB,1
+2000,Swimming,ARG,1
+2000,Swimming,AUS,109
+2000,Swimming,AUT,5
+2000,Swimming,BRA,5
+2000,Swimming,CAN,2
+2000,Swimming,CHN,16
+2000,Swimming,CRC,2
+2000,Swimming,CRO,2
+2000,Swimming,DEN,1
+2000,Swimming,ESP,1
+2000,Swimming,FRA,22
+2000,Swimming,GBR,14
+2000,Swimming,GER,16
+2000,Swimming,HUN,12
+2000,Swimming,ITA,21
+2000,Swimming,JPN,30
+2000,Swimming,KOR,5
+2000,Swimming,NED,39
+2000,Swimming,NOR,3
+2000,Swimming,POL,7
+2000,Swimming,ROU,13
+2000,Swimming,RSA,9
+2000,Swimming,RUS,12
+2000,Swimming,SLO,2
+2000,Swimming,SRB,2
+2000,Swimming,SVK,4
+2000,Swimming,SWE,8
+2000,Swimming,TTO,1
+2000,Swimming,TUN,3
+2000,Swimming,UKR,17
+2000,Swimming,USA,190
+2000,Swimming,ZIM,15
+2010,Distance Running,BRN,2
+2010,Distance Running,ETH,23
+2010,Distance Running,GBR,12
+2010,Distance Running,KEN,26
+2010,Distance Running,RUS,1
+2010,Distance Running,UGA,3
+2010,Distance Running,USA,5
+2010,Gymnastics,BRA,8
+2010,Gymnastics,CHN,21
+2010,Gymnastics,FRA,1
+2010,Gymnastics,GBR,16
+2010,Gymnastics,GER,10
+2010,Gymnastics,GRE,3
+2010,Gymnastics,HUN,3
+2010,Gymnastics,ITA,1
+2010,Gymnastics,JPN,14
+2010,Gymnastics,KOR,3
+2010,Gymnastics,NED,6
+2010,Gymnastics,PRK,3
+2010,Gymnastics,ROU,6
+2010,Gymnastics,RUS,27
+2010,Gymnastics,SUI,1
+2010,Gymnastics,UKR,6
+2010,Gymnastics,USA,39
+2010,Swimming,AUS,38
+2010,Swimming,BEL,2
+2010,Swimming,BLR,5
+2010,Swimming,BRA,4
+2010,Swimming,CAN,13
+2010,Swimming,CHN,32
+2010,Swimming,DEN,4
+2010,Swimming,ESP,8
+2010,Swimming,FRA,22
+2010,Swimming,GBR,17
+2010,Swimming,GER,2
+2010,Swimming,GRE,2
+2010,Swimming,HUN,22
+2010,Swimming,ITA,8
+2010,Swimming,JPN,27
+2010,Swimming,KAZ,3
+2010,Swimming,KOR,4
+2010,Swimming,LTU,3
+2010,Swimming,NED,15
+2010,Swimming,RSA,14
+2010,Swimming,RUS,12
+2010,Swimming,SGP,3
+2010,Swimming,SWE,6
+2010,Swimming,TUN,4
+2010,Swimming,USA,145

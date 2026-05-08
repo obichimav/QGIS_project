@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Olympic Sport Dominance Geographic Analysis — Feather Task Brief</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 10.5pt;
+    color: #1a1a2e;
+    background: #fff;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 48px;
+    line-height: 1.65;
+  }
+
+  /* Cover */
+  .cover {
+    border-left: 5px solid #8b3a1a;
+    padding: 18px 22px;
+    margin-bottom: 30px;
+    background: #faf2e8;
+  }
+  .cover .label {
+    font-size: 7.5pt;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: #b15722;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .cover h1 {
+    font-size: 18pt;
+    font-weight: 700;
+    color: #6b2d14;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .cover .subtitle {
+    font-size: 10pt;
+    color: #555;
+  }
+
+  /* Section headings */
+  h2 {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #6b2d14;
+    border-bottom: 1.5px solid #8b3a1a;
+    padding-bottom: 4px;
+    margin: 30px 0 12px;
+  }
+  h3 {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #6b2d14;
+    margin: 18px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  p { margin-bottom: 9px; }
+
+  /* Meta grid */
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin: 18px 0 8px;
+  }
+  .meta-box {
+    background: #fdf7f0;
+    border: 1px solid #ead7c0;
+    border-radius: 4px;
+    padding: 9px 13px;
+  }
+  .meta-box .key {
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: #b15722;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .meta-box .val {
+    font-size: 9.5pt;
+    font-weight: 500;
+    color: #1a1a2e;
+  }
+
+  /* Data sources table */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    margin: 10px 0 14px;
+  }
+  .data-table th {
+    background: #8b3a1a;
+    color: #fff;
+    padding: 6px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 8.5pt;
+    letter-spacing: 0.04em;
+  }
+  .data-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #ead7c0;
+    vertical-align: top;
+  }
+  .data-table tr:nth-child(even) td { background: #fdf7f0; }
+
+  /* Rubric table */
+  .rubric-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+    margin: 12px 0 6px;
+  }
+  .rubric-table thead th {
+    background: #8b3a1a;
+    color: #fff;
+    padding: 8px 9px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 7.5pt;
+    letter-spacing: 0.05em;
+    vertical-align: bottom;
+  }
+  .rubric-table thead th.center { text-align: center; }
+  .rubric-table tbody td {
+    padding: 8px 9px;
+    border-bottom: 1px solid #ead7c0;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .rubric-table tbody tr:nth-child(even) td { background: #fdf7f0; }
+  .rubric-table tbody tr:hover td { background: #f7e8d3; }
+  .rubric-table tbody tr.group-header td {
+    background: #6b2d14;
+    color: #fff;
+    font-weight: 700;
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    padding: 6px 10px;
+  }
+
+  .rtags { margin-top: 5px; }
+  .rtag {
+    display: inline-block;
+    font-size: 6pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 8px;
+    background: #f4e0c8;
+    color: #6b2d14;
+    margin-right: 3px;
+    margin-top: 2px;
+    text-transform: lowercase;
+    letter-spacing: 0.03em;
+  }
+
+  .rnum {
+    font-weight: 700;
+    color: #b15722;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 8.5pt;
+  }
+  .rscore {
+    text-align: center;
+    font-weight: 700;
+    font-size: 10pt;
+    color: #6b2d14;
+    white-space: nowrap;
+  }
+  .rtype { white-space: nowrap; }
+  .type-badge {
+    display: inline-block;
+    font-size: 6.5pt;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+  .type-visual { background: #ddeeff; color: #1d4e8a; }
+  .type-app    { background: #ddf5dd; color: #1a5c2a; }
+  .type-prog   { background: #fff0d5; color: #7a4e00; }
+
+  .rcrit { font-weight: 600; font-size: 8.5pt; color: #2a0f04; }
+  .rproc { color: #333; }
+  .rexpl { color: #555; font-style: italic; }
+
+  .score-bands {
+    margin-top: 14px;
+    font-size: 9pt;
+    color: #333;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .band {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .band-dot {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .bd-distinction { background: #1a6b2e; }
+  .bd-merit       { background: #b15722; }
+  .bd-pass        { background: #c47b00; }
+  .bd-refer       { background: #b02020; }
+
+  @media print {
+    body { padding: 18px 22px; font-size: 9pt; }
+    .cover h1 { font-size: 15pt; }
+    h2 { margin-top: 20px; }
+    .rubric-table { font-size: 7pt; }
+    .rubric-table tbody td, .rubric-table thead th { padding: 5px 7px; }
+    .meta-grid { grid-template-columns: repeat(4,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<div class="cover">
+  <div class="label">Feather Task Brief · QGIS Spatial Analysis</div>
+  <h1>Geographic Shifts in Olympic Sport Dominance, 1960–2016</h1>
+  <div class="subtitle">Decade-by-decade weighted-medal choropleths and great-circle centroid migration for gymnastics, distance running, and swimming · Global scope</div>
+</div>
+
+<div class="meta-grid">
+  <div class="meta-box"><div class="key">Application</div><div class="val">QGIS 3</div></div>
+  <div class="meta-box"><div class="key">Task Type</div><div class="val">From scratch</div></div>
+  <div class="meta-box"><div class="key">Estimated Duration</div><div class="val">6 – 8 hours</div></div>
+  <div class="meta-box"><div class="key">Study Period</div><div class="val">1960 – 2016 · 6 decades</div></div>
+  <div class="meta-box"><div class="key">Geographic Scope</div><div class="val">Global · Equal Earth</div></div>
+  <div class="meta-box"><div class="key">Projection</div><div class="val">EPSG:8857</div></div>
+  <div class="meta-box"><div class="key">Sports</div><div class="val">Gymnastics · Distance Running · Swimming</div></div>
+  <div class="meta-box"><div class="key">Output</div><div class="val">A3 landscape · 3-page PDF</div></div>
+</div>
+
+
+<!-- 1. Task Prompt -->
+<h2>1. Task Prompt</h2>
+
+<p>Produce a three-page visual analysis showing how Olympic medal dominance has shifted geographically from 1960 to 2016 across three contrasting sports: gymnastics; distance running (5,000m, 10,000m, and marathon); and swimming. Medal weighting is gold three, silver two, bronze one. Team events count once per country per event.</p>
+
+<p>The output is a three-page A3 landscape PDF, one page per sport. Each page combines a 2×3 grid of decade choropleths from the 1960s through the 2010s, a centroid migration map showing the sport's geographic centre across six decades connected by great-circle arcs, and a short narrative on the geographic story. Choropleth ramps are sport-specific: reds for gymnastics, greens for distance running, blues for swimming.</p>
+
+<p>Deliverables are the A3 PDF; a QGIS project with the 18 choropleth layers, the centroid trail and point layers, and the print layout; the medals long-format CSV, wide pivot, country lookup, and centroids-by-decade CSV; and a preview PNG. Each page carries a sport-coloured title bar, the decade panel grid, a choropleth legend with class breaks, the centroid migration map with scale bar and north arrow, a peak-decade callout, the interpretation panel, and a methodology footer. Out of scope: per-capita rates, post-2016 Games, gold-only panels, and additional sports.</p>
+
+
+<!-- 2. Starting State -->
+<h2>2. Starting State Description</h2>
+
+<p>All input data required for this analysis is provided as a compressed archive alongside this task brief. The analyst should load these inputs and derive every analytical output, geometry, and styled layer from scratch; no pre-computed centroids, joined country layers, or QGIS project file are supplied. The archive contains an athlete-level Olympic medal records CSV covering 1896 through 2016, an NOC-to-region reference table, a country-boundary shapefile for global cartographic context, and a reference layout image showing the expected final composition. The reference layout serves as a visual guide for panel arrangement, colour scheme, and marginalia placement; the analyst is not required to reproduce it pixel-for-pixel.</p>
+
+<p>The athlete records cover all Summer Olympic Games from Athens 1896 through Rio 2016 and include Year, Sport, Event, NOC code, athlete name, and medal type for every recorded athlete-event pair. Filtering to medal-winning records inside the 1960 to 2016 study window and to the three named sport categories produces approximately three thousand seven hundred athlete-medal rows that, after team-event deduplication, become the basis for all downstream weighting and aggregation. The boundary shapefile is Natural Earth Admin 0 Countries at 1:50 million scale, which carries an ISO_A3 attribute suitable for joining to the modern successor states used in the choropleth display, and an extent that includes Antarctica which the analyst should crop or hide for the global layout.</p>
+
+<p>Every other layer required by the analysis must be derived by the analyst from the supplied raw inputs. This includes the long-format medal table aggregated by decade, sport, and NOC; the wide-format pivot keyed on display ISO3 with eighteen sport-decade columns; the country-to-capital lookup table including period-appropriate capital coordinates for the historical NOCs; the eighteen styled choropleth layers; the great-circle centroid trail layer; the centroid point layer with medal-weight totals; and the print layout itself.</p>
+
+
+<h3>Starting State Files</h3>
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Data</th>
+      <th>Coverage / Format</th>
+      <th>Delivery</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Olympic athlete-event medal records (athlete_events.csv)</td>
+      <td>1896–2016, all Summer Games, all sports; ~270k rows; CSV</td>
+      <td>Provided as <code>starting_data.zip</code></td>
+    </tr>
+    <tr>
+      <td>NOC region reference (noc_regions.csv)</td>
+      <td>NOC code to region name and notes; ~230 rows; CSV</td>
+      <td>Provided as <code>starting_data.zip</code></td>
+    </tr>
+    <tr>
+      <td>Natural Earth Admin 0 Countries</td>
+      <td>Global; 1:50m scale; ISO_A3 attribute; shapefile bundle</td>
+      <td>Provided as <code>starting_data.zip</code></td>
+    </tr>
+    <tr>
+      <td>Reference layout image</td>
+      <td>Target composition for the A2 portrait layout; PNG</td>
+      <td>Provided as <code>starting_data.zip</code></td>
+    </tr>
+  </tbody>
+</table>
+
+
+<!-- 3. Task Context -->
+<h2>3. Task Context</h2>
+
+<p>Sport dominance migration is a common framing in data journalism and sports analytics because it makes visible the long-arc forces that shape elite performance: the rise and fall of the Soviet sports system, the East African distance running phenomenon, the rise of Chinese gymnastics from the 1980s, and the broadening of swimming from a US-Australia duopoly to a global field. A medal-weighted centroid trail captures these movements at a glance in a way ranked tables cannot.</p>
+
+<p>The three sports are chosen for structural contrast: gymnastics tells a Cold War east-west story; distance running shows a sharp north-south migration to East Africa; swimming is stable but broadening. The 3-2-1 weighting is the conventional sports-analytics scoring that smooths inter-Games noise without letting a single fluke gold dominate. Capital coordinates are a defensible anchor for centroid mathematics at global scale: training-hub locations exist conceptually but not at scale across sixty years of records, while capitals give a unique coordinate per political entity over time.</p>
+
+
+<!-- 4. Evaluation Rubric -->
+<h2>4. Evaluation Rubric</h2>
+
+<p style="margin-bottom:12px; font-size:9pt; color:#444;">30 criteria · each criterion awarded 0 to the listed maximum · maximum possible score <strong>191</strong></p>
+
+<table class="rubric-table">
+  <thead>
+    <tr>
+      <th style="width:26px;" class="center">#</th>
+      <th style="width:170px;">Criterion</th>
+      <th style="width:38px;" class="center">Score</th>
+      <th style="width:80px;">Type</th>
+      <th style="width:300px;">Assessment Process</th>
+      <th>Explanation</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <tr class="group-header"><td colspan="6">Data Filtering & Sport Categorisation</td></tr>
+
+    <tr>
+      <td class="rnum">1</td>
+      <td class="rcrit">Medal records cover the full 1960–2016 study window with no Olympic Games omitted.<div class="rtags"><span class="rtag">data-scope</span><span class="rtag">filtering</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">6</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that the long-format medals table contains records for every Summer Olympic Games held between 1960 and 2016 inclusive. No Games within that window should be missing from the aggregation.</td>
+      <td class="rexpl">A missing Games silently underweights the affected decade and corrupts the centroid for that decade-sport pair. The 1980, 1984, and 1988 Games are particularly sensitive because of the boycott patterns that already concentrated medals among fewer countries.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">2</td>
+      <td class="rcrit">The three sport categories are correctly defined as gymnastics; the 5,000m, 10,000m, and marathon events from athletics; and swimming.<div class="rtags"><span class="rtag">categorisation</span><span class="rtag">filtering</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks the categorised dataset and confirms that gymnastics covers the full Sport='Gymnastics' set, that distance running is restricted to events whose name contains 5,000m, 10,000m, or marathon within Sport='Athletics', and that swimming covers the full Sport='Swimming' set. No event outside these definitions should be retained.</td>
+      <td class="rexpl">The contrast logic of the analysis depends on these three sport sets being defined precisely. Including all of athletics in distance running would dilute the East African signal with sprint and field events; excluding the marathon would remove the single most geographically diagnostic event in the entire study.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">3</td>
+      <td class="rcrit">Medal weighting applies gold three, silver two, bronze one consistently throughout the analysis.<div class="rtags"><span class="rtag">weighting</span><span class="rtag">methodology</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">6</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that the medal weighting applied in the long-format aggregation assigns three points to every gold, two to every silver, and one to every bronze, with no medal type given a different weight or omitted from the sum.</td>
+      <td class="rexpl">The weighting choice is a methodological lever that materially affects the centroid position and choropleth shading. An inconsistent or wrong weighting changes the relative influence of countries that win lots of bronzes versus countries that concentrate at the top of the podium.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">4</td>
+      <td class="rcrit">Team events are deduplicated to a single record per country per event per Games before weighting.<div class="rtags"><span class="rtag">deduplication</span><span class="rtag">methodology</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that team events such as gymnastics team all-around, swimming relays, and similar multi-athlete events appear once per country per medal in the deduplicated record set, not once per athlete. The deduplication should reduce a five-athlete team gold to a single weighted record.</td>
+      <td class="rexpl">Without deduplication, team events overweight the contributing countries by the team size, distorting both choropleth shading and centroid position. The gymnastics analysis is especially sensitive because team events represent a large fraction of available medals across the period.</td>
+    </tr>
+
+    <tr class="group-header"><td colspan="6">NOC Reconciliation</td></tr>
+
+    <tr>
+      <td class="rnum">5</td>
+      <td class="rcrit">Every NOC that medals in the filtered dataset resolves to an entry in the country lookup table.<div class="rtags"><span class="rtag">reconciliation</span><span class="rtag">data-completeness</span><span class="rtag">programmatic-check</span></div></td>
+      <td class="rscore">6</td>
+      <td class="rtype"><span class="type-badge type-prog">Programmatic check</span></td>
+      <td class="rproc">The reviewer checks that the difference between the set of NOC codes in the filtered medal records and the set of NOC codes in the country lookup table is empty. No medal record should reference an NOC that lacks a lookup entry.</td>
+      <td class="rexpl">An unresolved NOC silently drops that country's medals from the centroid computation and the choropleth, producing a quietly wrong analysis. Approximately sixty-eight NOCs medal in the filtered window and every one of them must be reconciled before the analysis can be trusted.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">6</td>
+      <td class="rcrit">Historical NOCs (URS, EUN, GDR, FRG, TCH, YUG) anchor at their period-appropriate capitals for the centroid computation.<div class="rtags"><span class="rtag">historical-nocs</span><span class="rtag">centroid-anchors</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that URS and EUN anchor at Moscow, GDR at East Berlin, FRG at Bonn, TCH at Prague, and YUG at Belgrade.</td>
+      <td class="rexpl">Each medal must carry the anchor that was politically true when it was won. Routing Soviet-bloc medals to modern Russia would erase the Cold War story.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">7</td>
+      <td class="rcrit">Historical NOCs route their medal weight to modern successor polygons for choropleth display.<div class="rtags"><span class="rtag">historical-nocs</span><span class="rtag">choropleth</span><span class="rtag">visual-check</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that in the 1960s and 1970s gymnastics panels, the modern Russia polygon is shaded heavily — reflecting USSR-era medal weight routed forward — and that German polygons in the 1970s and 1980s panels show the combined GDR plus FRG medal weight rather than appearing empty.</td>
+      <td class="rexpl">Modern country polygons do not exist for dissolved states, so without successor routing the choropleth would silently omit the very countries the early-decade narrative depends on. The lookup must distinguish between the centroid anchor (period-appropriate capital) and the display polygon (modern successor).</td>
+    </tr>
+
+    <tr class="group-header"><td colspan="6">Centroid Computation</td></tr>
+
+    <tr>
+      <td class="rnum">8</td>
+      <td class="rcrit">All eighteen sport-by-decade weighted centroids are present in the centroid output.<div class="rtags"><span class="rtag">completeness</span><span class="rtag">centroid</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">5</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that the centroids-by-decade table contains exactly eighteen rows: one per combination of three sports and six decades. Every row should carry a numeric weighted latitude, weighted longitude, and total medal weight.</td>
+      <td class="rexpl">A missing centroid removes a node from the migration trail and breaks the great-circle segment chain. The eighteen-cell completeness check is a fast structural validation that catches aggregation bugs before they reach the layout.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">9</td>
+      <td class="rcrit">Centroid latitudes are computed as the medal-weight-weighted mean of country capital latitudes.<div class="rtags"><span class="rtag">centroid</span><span class="rtag">methodology</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks the centroid latitude formula and confirms it is computed as sum of (medal_weight × capital_latitude) divided by sum of medal_weight, applied per sport per decade. The result should be interpretable as the medal-weight latitude band of dominance.</td>
+      <td class="rexpl">Direct weighted mean of latitudes gives a defensible interpretation: the latitude where the medal mass is concentrated. Using a 3D unit-vector spherical mean produces a north-pulled artefact for east-west scattered distributions and is the wrong summary for this analysis.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">10</td>
+      <td class="rcrit">Centroid longitudes use a method appropriate to east-west scattered countries.<div class="rtags"><span class="rtag">centroid</span><span class="rtag">antimeridian</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">5</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer accepts either a weighted mean of capital longitudes (valid here because no sport-decade spans the antimeridian) or a circular weighted mean using atan2 of weight-summed sine and cosine.</td>
+      <td class="rexpl">Both methods give the same answer for this dataset. The circular mean is needed only when medaling countries straddle the date line.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">11</td>
+      <td class="rcrit">Computed centroids fall within five degrees of the task setter's reference values.<div class="rtags"><span class="rtag">centroid</span><span class="rtag">analytical-correctness</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">12</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer compares submitted centroids against reference values: 1960s gymnastics ≈ 49°N 51°E, 2010s gymnastics ≈ 42°N 15°E, 1960s distance running ≈ 21°N 25°E, 2010s distance running ≈ 15°N 27°E, 1960s swimming ≈ 29°N 67°W, 2010s swimming ≈ 33°N 25°W. Each submitted centroid must fall within five degrees of the reference.</td>
+      <td class="rexpl">Reference centroids set a reproducibility baseline. Close agreement confirms that filtering, weighting, deduplication, NOC handling, and the formula were all applied consistently.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">12</td>
+      <td class="rcrit">The distance running centroid drifts measurably southward across the six study decades.<div class="rtags"><span class="rtag">centroid</span><span class="rtag">narrative-validation</span><span class="rtag">visual-check</span></div></td>
+      <td class="rscore">6</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that the 2010s distance running centroid sits at a notably lower latitude than the 1960s and 1970s centroids, and that the trail visibly migrates from northern latitudes toward the Ethiopian-Kenyan latitudes by the 1990s onward.</td>
+      <td class="rexpl">The southward drift of the distance running centroid is the single most diagnostic narrative validation in the analysis. A trail that does not show this migration indicates an error in either the sport categorisation, the historical NOC handling, or the centroid formula, and warrants investigation before the layout is finalised.</td>
+    </tr>
+
+    <tr class="group-header"><td colspan="6">Great-Circle Centroid Trails</td></tr>
+
+    <tr>
+      <td class="rnum">13</td>
+      <td class="rcrit">Centroid trails display as visibly curved great-circle arcs, not straight lines.<div class="rtags"><span class="rtag">trails</span><span class="rtag">geodesy</span><span class="rtag">visual-check</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that consecutive-decade segments curve along the projection. Either densified geodesic geometry or the symbology "render as geodesic" option is acceptable.</td>
+      <td class="rexpl">Great-circle arcs are the correct shortest-path representation on the globe. Either method produces a visually correct trail.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">14</td>
+      <td class="rcrit">One trail segment is present per consecutive-decade pair per sport, totalling fifteen features.<div class="rtags"><span class="rtag">trails</span><span class="rtag">completeness</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">5</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that the trail layer contains five segments per sport (1960→1970, 1970→1980, 1980→1990, 1990→2000, 2000→2010) for fifteen total features, each tagged with the sport name and the from-decade and to-decade endpoints.</td>
+      <td class="rexpl">A missing segment leaves a visible gap in the migration narrative and prevents a reader from tracing the full sixty-year arc. The fifteen-feature count is a fast structural check that confirms the segmentation logic ran end-to-end.</td>
+    </tr>
+
+    <tr class="group-header"><td colspan="6">Choropleth Small-Multiples Grid</td></tr>
+
+    <tr>
+      <td class="rnum">15</td>
+      <td class="rcrit">All eighteen choropleth panels are rendered, one per sport-decade combination.<div class="rtags"><span class="rtag">choropleth</span><span class="rtag">completeness</span><span class="rtag">visual-check</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that the layout grid contains eighteen panels arranged as three rows of six, with no panel missing, blank, or replaced by a placeholder frame. Each panel should display a recognisable world map with the country shading visible.</td>
+      <td class="rexpl">The eighteen-panel grid is the spatial-distribution evidence that supports the centroid abstraction. A missing or unrendered panel breaks the comparability of the row and undermines the reader's ability to follow the decade-by-decade story.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">16</td>
+      <td class="rcrit">Each sport uses a coherent colour ramp family across all six of its decade panels.<div class="rtags"><span class="rtag">cartography</span><span class="rtag">colour</span><span class="rtag">visual-check</span></div></td>
+      <td class="rscore">5</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that the gymnastics row uses a red ramp family, the distance running row uses a green ramp family, and the swimming row uses a blue ramp family, with the same ramp applied across all six decades within each sport.</td>
+      <td class="rexpl">A consistent per-sport ramp anchors the reader's eye to the row's narrative without requiring constant legend lookups. Mixed ramps within a row defeat the small-multiples principle and force a reader to re-orient at every panel.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">17</td>
+      <td class="rcrit">The same class breaks apply to all six decade panels of each sport, pooled across those decades.<div class="rtags"><span class="rtag">classification</span><span class="rtag">comparability</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks that all six decade panels within a sport use the same break values, computed from pooled non-zero values across those decades rather than recomputed per panel.</td>
+      <td class="rexpl">Per-panel breaks make every panel look similar regardless of medal volume, hiding decade-to-decade dynamics. Pooled breaks preserve the signal that a dark 2010s country had more medals than a dark 1960s country.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">18</td>
+      <td class="rcrit">All choropleth panels and the hero centroid map are projected in Equal Earth (EPSG:8857).<div class="rtags"><span class="rtag">projection</span><span class="rtag">cartography</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">6</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer checks the project CRS and the layout map item CRS, and confirms that the rendered global maps use the Equal Earth projection. Web Mercator, plate carrée, or any cylindrical equirectangular projection that distorts polar regions is not acceptable for this analysis.</td>
+      <td class="rexpl">Equal Earth preserves area at the global scale, which is critical because the analysis compares medal counts across countries of vastly different sizes. Mercator inflates Russia and Canada to several times their true area and would visually exaggerate Soviet-era and Canadian medal weight in every decade.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">19</td>
+      <td class="rcrit">Countries with no medals in a given sport-decade combination are visible as a neutral basemap rather than missing entirely.<div class="rtags"><span class="rtag">cartography</span><span class="rtag">basemap</span><span class="rtag">visual-check</span></div></td>
+      <td class="rscore">6</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that countries which did not medal in a given decade-sport combination still appear on the map as a light grey or neutral fill, with the choropleth colour overlaid only on countries that did medal. No panel should display only the medaling countries floating on a blank background.</td>
+      <td class="rexpl">A basemap of all countries gives the reader the geographic reference frame needed to read the choropleth. Without it, panels with few medaling countries — for example distance running 2010 — become unrecognisable as world maps.</td>
+    </tr>
+
+    <tr class="group-header"><td colspan="6">Hero Centroid Migration Map</td></tr>
+
+    <tr>
+      <td class="rnum">20</td>
+      <td class="rcrit">The hero centroid migration map shows all three sports' trails overlaid on a single global view.<div class="rtags"><span class="rtag">centroid-map</span><span class="rtag">visual-check</span><span class="rtag">composition</span></div></td>
+      <td class="rscore">6</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that the hero map below the small-multiples grid shows three colour-coded trails — red for gymnastics, green for distance running, blue for swimming — each connecting six decade-stamped centroids over the same global Equal Earth basemap.</td>
+      <td class="rexpl">The hero map is the analytical centrepiece of the layout. It carries the synthesis the small multiples support: the relative geographic stories of the three sports compared on a single canvas. Splitting the trails across separate maps would dissolve the comparison.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">21</td>
+      <td class="rcrit">Centroid markers on the hero map are sized in proportion to the total medal weight for that sport-decade.<div class="rtags"><span class="rtag">centroid-map</span><span class="rtag">visual-check</span><span class="rtag">data-driven-symbology</span></div></td>
+      <td class="rscore">5</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that the centroid markers vary in size across the eighteen positions, with visibly larger markers at decades where the corresponding sport-decade carried more medals (for example swimming 2000s, gymnastics 1960s) and smaller markers at decades with fewer medals (for example distance running 1970s).</td>
+      <td class="rexpl">Variable sizing communicates the confidence weight behind each centroid. A small centroid marker tells the reader that the medal sample for that decade-sport was thin and the position is more sensitive to single-country shifts.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">22</td>
+      <td class="rcrit">Each centroid carries a visible decade label adjacent to its marker.<div class="rtags"><span class="rtag">centroid-map</span><span class="rtag">labels</span><span class="rtag">visual-check</span></div></td>
+      <td class="rscore">5</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that every centroid marker on the hero map has a readable decade label (1960, 1970, 1980, 1990, 2000, 2010) positioned near the marker without obscuring the trail or another marker.</td>
+      <td class="rexpl">Without decade labels the trail loses its temporal direction; the reader cannot tell which end is the start. The labels must be readable at the layout's intended print size.</td>
+    </tr>
+
+    <tr class="group-header"><td colspan="6">Cartographic Marginalia</td></tr>
+
+    <tr>
+      <td class="rnum">23</td>
+      <td class="rcrit">Each page carries a colour legend showing the five class breaks and their medal-weight value ranges.<div class="rtags"><span class="rtag">legend</span><span class="rtag">cartography</span><span class="rtag">visual-check</span></div></td>
+      <td class="rscore">6</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that each page shows a colour legend with five swatches and a medal-weight value range labelling each one.</td>
+      <td class="rexpl">Without a value-bearing legend the choropleth is uninterpretable: a reader cannot tell what the shading actually means.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">24</td>
+      <td class="rcrit">The centroid migration map on each page carries a scale bar in kilometres.<div class="rtags"><span class="rtag">scale-bar</span><span class="rtag">cartography</span><span class="rtag">visual-check</span></div></td>
+      <td class="rscore">4</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that the centroid map carries a readable kilometre scale bar at a segment length appropriate to the map's extent.</td>
+      <td class="rexpl">A scale bar gives the migration physical meaning: the reader learns how far the centroid moved in real-world distance.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">25</td>
+      <td class="rcrit">The centroid migration map on each page carries a north arrow.<div class="rtags"><span class="rtag">north-arrow</span><span class="rtag">cartography</span><span class="rtag">visual-check</span></div></td>
+      <td class="rscore">3</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that the centroid map carries a north arrow that is readable at the printed size.</td>
+      <td class="rexpl">A north arrow is a baseline cartographic standard for any deliverable map.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">26</td>
+      <td class="rcrit">Each page calls out the peak decade for that sport alongside its weighted-medal value.<div class="rtags"><span class="rtag">callout</span><span class="rtag">analytical-context</span><span class="rtag">visual-check</span></div></td>
+      <td class="rscore">3</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that each page names the decade with the highest total medal weight for that sport and shows the value alongside it.</td>
+      <td class="rexpl">The callout anchors the choropleth shading numerically and gives each sport a single-line summary statistic.</td>
+    </tr>
+
+    <tr class="group-header"><td colspan="6">Print Layout & Deliverables</td></tr>
+
+    <tr>
+      <td class="rnum">27</td>
+      <td class="rcrit">The layout is three A3 landscape pages, one per sport, each with a title bar, decade panel grid, centroid migration map, interpretation panel, and methodology footer.<div class="rtags"><span class="rtag">layout</span><span class="rtag">composition</span><span class="rtag">visual-check</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer checks that the layout has three A3 landscape pages (420 × 297mm), one for each sport, with each page carrying a title bar, the decade panel grid, a centroid migration map, an interpretation panel, and a methodology footer.</td>
+      <td class="rexpl">Per-sport pages give each panel enough size for country-level shading to register. All five elements are required for the page to stand alone.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">28</td>
+      <td class="rcrit">The layout exports cleanly as a high-resolution PDF at 300 DPI.<div class="rtags"><span class="rtag">deliverable</span><span class="rtag">export</span><span class="rtag">visual-check</span></div></td>
+      <td class="rscore">5</td>
+      <td class="rtype"><span class="type-badge type-visual">Visual check</span></td>
+      <td class="rproc">The reviewer opens the exported PDF and checks that every page renders all elements at print quality, with no missing items, placeholders, or clipped content.</td>
+      <td class="rexpl">An export that loses content fails as a portable deliverable. 300 DPI is the print-quality standard for cartographic products.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">29</td>
+      <td class="rcrit">The saved QGIS project opens with all derived layers and the print layout accessible.<div class="rtags"><span class="rtag">project-state</span><span class="rtag">deliverable</span><span class="rtag">in-application-check</span></div></td>
+      <td class="rscore">8</td>
+      <td class="rtype"><span class="type-badge type-app">In-application check</span></td>
+      <td class="rproc">The reviewer opens the project and checks that the eighteen choropleth layers, the centroid trail layer, the centroid point layer, and the joined country layer load without missing-source warnings. The print layout should be openable from the Layout Manager.</td>
+      <td class="rexpl">The project is the auditable record of all analytical and cartographic work. Broken layer paths or a missing layout block any review or re-export.</td>
+    </tr>
+
+    <tr>
+      <td class="rnum">30</td>
+      <td class="rcrit">The submission contains the long-format medals table, wide-format pivot, country lookup, centroids-by-decade table, and centroid trail layer.<div class="rtags"><span class="rtag">deliverables</span><span class="rtag">data-products</span><span class="rtag">programmatic-check</span></div></td>
+      <td class="rscore">6</td>
+      <td class="rtype"><span class="type-badge type-prog">Programmatic check</span></td>
+      <td class="rproc">The reviewer checks for the long-format medals CSV (decade, sport, NOC, weighted medals), the wide pivot keyed on ISO3, the country lookup with capital coordinates and successor mapping, the centroids-by-decade CSV (18 rows), and a vector layer with the trail features.</td>
+      <td class="rexpl">A complete derived-data set is required for audit or re-rendering. Missing products force the reviewer to re-derive state from raw inputs.</td>
+    </tr>
+
+  </tbody>
+</table>
+
+<div class="score-bands">
+  <strong>Score bands:</strong>
+  <span class="band"><span class="band-dot bd-distinction"></span>172 – 191 &nbsp;Distinction</span>
+  <span class="band"><span class="band-dot bd-merit"></span>144 – 171 &nbsp;Merit</span>
+  <span class="band"><span class="band-dot bd-pass"></span>115 – 143 &nbsp;Pass</span>
+  <span class="band"><span class="band-dot bd-refer"></span>Below 115 &nbsp;Refer</span>
+</div>
+
+
+<!-- Footer -->
+<div style="margin-top:40px; padding-top:12px; border-top:1px solid #ccc; font-size:8pt; color:#888; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+  <span>Olympic Sport Dominance Geographic Analysis · Feather Task Brief</span>
+  <span>120 Years of Olympic History (rgriffin/heesoo37, Kaggle, CC0) &nbsp;·&nbsp; Natural Earth Admin 0 (1:50m, public domain) &nbsp;·&nbsp; QGIS 3 + Equal Earth (EPSG:8857)</span>
+</div>
+
+</body>
+</html>
